@@ -37,7 +37,8 @@ class _HomeActivityState extends State<DynamicHomeScreen> {
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.newBlue,
         title: const Text('ROOM',
-            style: TextStyle(color: AppColors.goldish, fontWeight: FontWeight.w600)),
+            style: TextStyle(
+                color: AppColors.goldish, fontWeight: FontWeight.w600)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,17 +92,8 @@ class _HomeActivityState extends State<DynamicHomeScreen> {
     Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (_) => DynamicBoxDetailScreen(roomId: room.id, roomName: room.name)));
-  }
-
-  void _openQuickAdd() {
-    if (UserDetails.categories == 'general') {
-      Navigator.push(context,
-          MaterialPageRoute(builder: (_) => const DynamicQuickAddScreen()));
-    } else {
-      Navigator.push(context,
-          MaterialPageRoute(builder: (_) => const DynamicQuickAddDressScreen()));
-    }
+            builder: (_) =>
+                DynamicBoxDetailScreen(roomId: room.id, roomName: room.name)));
   }
 
   @override
@@ -124,13 +116,10 @@ class _HomeActivityState extends State<DynamicHomeScreen> {
             icon: const Icon(Icons.dashboard_customize_outlined,
                 color: Colors.white),
             tooltip: 'Room Choosing',
-            onPressed: () => Navigator.pushReplacement(context,
-                MaterialPageRoute(builder: (_) => const DynamicRoomChoosingScreen())),
-          ),
-          IconButton(
-            icon: const Icon(Icons.add_a_photo_outlined, color: Colors.white),
-            tooltip: 'Quick Add',
-            onPressed: _openQuickAdd,
+            onPressed: () => Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => const DynamicRoomChoosingScreen())),
           ),
         ],
       ),
@@ -206,8 +195,7 @@ class _HomeActivityState extends State<DynamicHomeScreen> {
           const SizedBox(height: 16),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 30),
-            child: Text(
-                'No Room Created. Please Click Add Button To Add Room',
+            child: Text('No Room Created. Please Click Add Button To Add Room',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.white70, fontSize: 14)),
           ),
@@ -258,8 +246,7 @@ class _RoomTile extends StatelessWidget {
                           fontFamily: 'Poppins')),
                   const SizedBox(height: 4),
                   const Text('Tap to view boxes',
-                      style:
-                          TextStyle(color: Colors.white54, fontSize: 12)),
+                      style: TextStyle(color: Colors.white54, fontSize: 12)),
                 ],
               ),
             ),

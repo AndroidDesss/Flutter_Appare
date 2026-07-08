@@ -23,6 +23,7 @@ class InventoryViewModel extends GenericViewModel {
 
   // ----- ROOMS -----
   Future<void> loadRooms() async {
+    _rooms = [];
     setLoading(true);
     _rooms = await _repo.getRooms(UserDetails.userId, UserDetails.categories);
     setLoading(false);
@@ -39,6 +40,7 @@ class InventoryViewModel extends GenericViewModel {
   }
 
   Future<void> loadAvailableRooms() async {
+    _availableRooms = [];
     setLoading(true);
     _availableRooms = await _repo.getAvailableRooms(
         UserDetails.userId, UserDetails.categories);
@@ -52,6 +54,7 @@ class InventoryViewModel extends GenericViewModel {
 
   // ----- BOXES -----
   Future<void> loadBoxes(String roomId) async {
+    _boxes = [];
     setLoading(true);
     _boxes = await _repo.getBoxes(
         roomId, UserDetails.userId, UserDetails.categories);
@@ -70,6 +73,7 @@ class InventoryViewModel extends GenericViewModel {
 
   // ----- ITEMS -----
   Future<void> loadItems(String boxId) async {
+    _items = [];
     setLoading(true);
     _items = await _repo.getItems(
         boxId, UserDetails.userId, UserDetails.categories);

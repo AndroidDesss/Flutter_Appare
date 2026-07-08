@@ -20,18 +20,21 @@ class FridgeViewModel extends GenericViewModel {
   List<FridgeItemEntity> get expiryItems => _expiryItems;
 
   Future<void> loadFridgeRooms() async {
+    _rooms = [];
     setLoading(true);
     _rooms = await _repo.getRooms(UserDetails.userId);
     setLoading(false);
   }
 
   Future<void> loadFridgeItems(String roomId) async {
+    _items = [];
     setLoading(true);
     _items = await _repo.getItems(UserDetails.userId, roomId);
     setLoading(false);
   }
 
   Future<void> loadExpiryItems() async {
+    _expiryItems = [];
     setLoading(true);
     _expiryItems = await _repo.getExpiryItems(UserDetails.userId);
     setLoading(false);

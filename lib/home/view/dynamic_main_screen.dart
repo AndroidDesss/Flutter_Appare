@@ -53,17 +53,18 @@ class _MainScreenState extends State<DynamicMainScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.newBlue,
-        title: const Text('Exit',
-            style: TextStyle(color: Colors.white)),
+        title: const Text('Exit', style: TextStyle(color: Colors.white)),
         content: const Text('Are you sure you want to exit?',
             style: TextStyle(color: Colors.white70)),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('No', style: TextStyle(color: AppColors.goldish))),
+              child:
+                  const Text('No', style: TextStyle(color: AppColors.goldish))),
           TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Yes', style: TextStyle(color: AppColors.goldish))),
+              child: const Text('Yes',
+                  style: TextStyle(color: AppColors.goldish))),
         ],
       ),
     );
@@ -76,8 +77,10 @@ class _MainScreenState extends State<DynamicMainScreen> {
   }
 
   Future<void> _shareApp() async {
-    final uri = Uri.parse('https://play.google.com/store/apps/details?id=com.homevalue.homevalue');
-    if (await canLaunchUrl(uri)) launchUrl(uri, mode: LaunchMode.externalApplication);
+    final uri = Uri.parse(
+        'https://play.google.com/store/apps/details?id=com.homevalue.homevalue');
+    if (await canLaunchUrl(uri))
+      launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   Future<void> _handleLogout() async {
@@ -103,13 +106,6 @@ class _MainScreenState extends State<DynamicMainScreen> {
             onPressed: () => _scaffoldKey.currentState?.openDrawer(),
           ),
           title: Text(_titles[_currentTab]),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.person_outline, color: Colors.white),
-              onPressed: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const DynamicProfileScreen())),
-            ),
-          ],
         ),
         drawer: _buildDrawer(),
         body: Container(
@@ -130,7 +126,8 @@ class _MainScreenState extends State<DynamicMainScreen> {
                         color: color,
                         fontSize: 10,
                         fontFamily: 'Poppins',
-                        fontWeight: isActive ? FontWeight.w600 : FontWeight.w400)),
+                        fontWeight:
+                            isActive ? FontWeight.w600 : FontWeight.w400)),
               ],
             );
           },
@@ -156,8 +153,10 @@ class _MainScreenState extends State<DynamicMainScreen> {
                 GestureDetector(
                   onTap: () {
                     Navigator.pop(context);
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (_) => const DynamicProfileScreen()));
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const DynamicProfileScreen()));
                   },
                   child: CircleAvatar(
                     radius: 34,
@@ -168,7 +167,8 @@ class _MainScreenState extends State<DynamicMainScreen> {
                         : null,
                     child: (UserDetails.userProfilePic.isEmpty ||
                             UserDetails.userProfilePic == 'null')
-                        ? const Icon(Icons.person, size: 34, color: Colors.white)
+                        ? const Icon(Icons.person,
+                            size: 34, color: Colors.white)
                         : null,
                   ),
                 ),
@@ -203,10 +203,11 @@ class _MainScreenState extends State<DynamicMainScreen> {
           ),
           _drawerItem(Icons.home_outlined, 'Home', () => _selectDrawerItem(0)),
           _drawerItem(Icons.search, 'Search', () => _selectDrawerItem(1)),
-          _drawerItem(Icons.info_outline, 'About Us', () => _selectDrawerItem(2)),
-          _drawerItem(Icons.help_outline, 'Help', () => _selectDrawerItem(3)),
           _drawerItem(
-              Icons.contact_mail_outlined, 'Contact Us', () => _selectDrawerItem(4)),
+              Icons.info_outline, 'About Us', () => _selectDrawerItem(2)),
+          _drawerItem(Icons.help_outline, 'Help', () => _selectDrawerItem(3)),
+          _drawerItem(Icons.contact_mail_outlined, 'Contact Us',
+              () => _selectDrawerItem(4)),
           _drawerItem(Icons.share_outlined, 'Share App', _shareApp),
           const Divider(color: Colors.white24),
           _drawerItem(Icons.logout, 'Logout', _handleLogout),
