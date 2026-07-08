@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
+import 'package:intl/intl.dart';
 import 'package:appare/common_files/colors/app_colors.dart';
 import 'package:appare/inventory/view_model/inventory_view_model.dart';
 import 'package:appare/common_files/utilities/image_picker_util.dart';
@@ -46,6 +47,26 @@ class _ItemDetailScreenState extends State<DynamicItemDetailScreen> {
       _imageUrl = (data['item_image'] ?? data['image'] ?? '').toString();
     }
     if (mounted) setState(() => _loading = false);
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: now,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(now.year + 20),
+      builder: (context, child) => Theme(
+        data: Theme.of(context).copyWith(
+          colorScheme: const ColorScheme.dark(
+              primary: AppColors.goldish, surface: AppColors.newBlue),
+        ),
+        child: child!,
+      ),
+    );
+    if (picked != null) {
+      setState(() => _date.text = DateFormat('MM/dd/yyyy').format(picked));
+    }
   }
 
   Future<void> _pickImage() async {
@@ -152,7 +173,8 @@ class _ItemDetailScreenState extends State<DynamicItemDetailScreen> {
                       keyboard: TextInputType.number),
                   _field('Price', _price, Icons.attach_money,
                       keyboard: TextInputType.number),
-                  _field('Date', _date, Icons.date_range),
+                  _field('Date', _date, Icons.date_range,
+                      onTap: _editing ? _pickDate : null, readOnly: true),
                   _field('Tag', _tag, Icons.local_offer_outlined),
                   _field('Description', _description, Icons.description_outlined,
                       maxLines: 3),
@@ -170,7 +192,10 @@ class _ItemDetailScreenState extends State<DynamicItemDetailScreen> {
   }
 
   Widget _field(String hint, TextEditingController ctrl, IconData icon,
-      {TextInputType keyboard = TextInputType.text, int maxLines = 1}) {
+      {TextInputType keyboard = TextInputType.text,
+      int maxLines = 1,
+      VoidCallback? onTap,
+      bool readOnly = false}) {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 6),
       decoration: BoxDecoration(
@@ -181,6 +206,8 @@ class _ItemDetailScreenState extends State<DynamicItemDetailScreen> {
       child: TextField(
         controller: ctrl,
         enabled: _editing,
+        readOnly: readOnly,
+        onTap: onTap,
         keyboardType: keyboard,
         maxLines: maxLines,
         style: const TextStyle(color: Colors.white),

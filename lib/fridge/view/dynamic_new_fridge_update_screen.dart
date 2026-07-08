@@ -61,7 +61,7 @@ class _NewFridgeUpdateScreenState extends State<DynamicNewFridgeUpdateScreen> {
       firstDate: DateTime(2000),
       lastDate: now,
     );
-    if (picked != null) _purchaseDate.text = DateFormat('MM/dd/yy').format(picked);
+    if (picked != null) _purchaseDate.text = DateFormat('MM/dd/yyyy').format(picked);
   }
 
   Future<void> _pickExpireDate() async {
@@ -72,7 +72,7 @@ class _NewFridgeUpdateScreenState extends State<DynamicNewFridgeUpdateScreen> {
       firstDate: min,
       lastDate: DateTime(DateTime.now().year + 20),
     );
-    if (picked != null) _expireDate.text = DateFormat('MM/dd/yy').format(picked);
+    if (picked != null) _expireDate.text = DateFormat('MM/dd/yyyy').format(picked);
   }
 
   Future<void> _pickImage() async {

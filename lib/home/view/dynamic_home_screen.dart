@@ -40,6 +40,7 @@ class _HomeActivityState extends State<DynamicHomeScreen> {
             style: TextStyle(color: AppColors.goldish, fontWeight: FontWeight.w600)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text('Add Room Here!',
                 style: TextStyle(color: Colors.white70)),

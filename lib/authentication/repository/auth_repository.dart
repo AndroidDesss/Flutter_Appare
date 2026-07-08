@@ -27,36 +27,48 @@ class AuthRepository {
     );
   }
 
-  Future<CommonApiResponse<Map<String, dynamic>>> verify(
-      String userId, String otp) {
-    return _genericRepository.postForm(
+  /// PUT /api/verify (form-data: user_id). The OTP itself is checked locally
+  /// before this call, so only the user id is sent.
+  Future<CommonApiResponse<Map<String, dynamic>>> verify(String userId) {
+    return _genericRepository.postMultipart(
       ApiList.verification,
-      {'user_id': userId, 'otp': otp},
+      {'user_id': userId},
+      method: 'PUT',
       fromJson: GenericRepository.asMap,
     );
   }
 
+  /// PUT /api/signuptwo (form-data: house_name, address, city, state, user_id)
   Future<CommonApiResponse<Map<String, dynamic>>> signup2(
       Map<String, String> fields) {
-    return _genericRepository.postForm(
+    return _genericRepository.postMultipart(
       ApiList.signup2,
       fields,
+      method: 'PUT',
       fromJson: GenericRepository.asMap,
     );
   }
 
-  Future<CommonApiResponse<Map<String, dynamic>>> forgotPassword(String phone) {
-    return _genericRepository.getData(
-      ApiList.forgetPassword + phone,
+  /// Sends an OTP to [phone] for the given dial-code [region].
+  /// Signup flow uses /api/open_otp; forgot-password flow uses /api/otp.
+  /// POST (form-data: phone, region) -> { data: [{ otp, user_id }] }
+  Future<CommonApiResponse<Map<String, dynamic>>> sendOtp(
+      String phone, String region,
+      {required bool isSignup}) {
+    return _genericRepository.postMultipart(
+      isSignup ? ApiList.openOtp : ApiList.otp,
+      {'phone': phone, 'region': region},
       fromJson: GenericRepository.asMap,
     );
   }
 
+  /// PUT /api/changepwd (form-data: user_id, password)
   Future<CommonApiResponse<Map<String, dynamic>>> changePassword(
       String userId, String newPassword) {
-    return _genericRepository.postForm(
+    return _genericRepository.postMultipart(
       ApiList.changePassword,
       {'user_id': userId, 'password': newPassword},
+      method: 'PUT',
       fromJson: GenericRepository.asMap,
     );
   }

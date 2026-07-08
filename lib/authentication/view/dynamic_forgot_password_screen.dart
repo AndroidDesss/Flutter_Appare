@@ -16,6 +16,7 @@ class DynamicForgotPasswordScreen extends StatefulWidget {
 
 class _ForgotPasswordScreenState extends State<DynamicForgotPasswordScreen> {
   final _phoneCtrl = TextEditingController();
+  String _regionCode = '91';
 
   Future<void> _handleSubmit() async {
     final phone = _phoneCtrl.text.trim();
@@ -24,10 +25,11 @@ class _ForgotPasswordScreenState extends State<DynamicForgotPasswordScreen> {
           type: ToastificationType.error);
       return;
     }
-    final resp = await context.read<AuthViewModel>().forgotPassword(phone);
+    final ok = await context
+        .read<AuthViewModel>()
+        .sendOtp(phone, _regionCode, isSignup: false);
     if (!mounted) return;
-    final msg = (resp['message'] ?? '').toString();
-    if (msg.contains('not') || resp.isEmpty) {
+    if (!ok) {
       showToast(context, 'Phone number not registered',
           type: ToastificationType.error);
       return;
@@ -59,11 +61,21 @@ class _ForgotPasswordScreenState extends State<DynamicForgotPasswordScreen> {
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.white70, fontSize: 14)),
         const SizedBox(height: 30),
-        AppTextField(
-          controller: _phoneCtrl,
-          hint: 'Phone Number',
-          icon: Icons.phone_outlined,
-          inputType: TextInputType.phone,
+        Row(
+          children: [
+            RegionDropdown(
+                value: _regionCode,
+                onChanged: (v) => setState(() => _regionCode = v)),
+            const SizedBox(width: 10),
+            Expanded(
+              child: AppTextField(
+                controller: _phoneCtrl,
+                hint: 'Phone Number',
+                icon: Icons.phone_outlined,
+                inputType: TextInputType.phone,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 20),
         PrimaryButton(

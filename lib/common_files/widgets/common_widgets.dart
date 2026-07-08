@@ -79,6 +79,50 @@ class AppTextField extends StatelessWidget {
   }
 }
 
+/// Small dial-code (region) selector shown to the left of a phone field.
+/// Styled to match [AppTextField]. Defaults to a set of common codes.
+class RegionDropdown extends StatelessWidget {
+  final String value;
+  final ValueChanged<String> onChanged;
+  final List<String> codes;
+
+  const RegionDropdown({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    this.codes = const ['91', '1'],
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.editextColor, width: 1),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          value: value,
+          borderRadius: BorderRadius.circular(8),
+          dropdownColor: AppColors.newBlue,
+          iconEnabledColor: Colors.white70,
+          style: const TextStyle(
+              color: Colors.white, fontFamily: 'Poppins', fontSize: 15),
+          items: codes
+              .map((c) => DropdownMenuItem(value: c, child: Text('+$c')))
+              .toList(),
+          onChanged: (v) {
+            if (v != null) onChanged(v);
+          },
+        ),
+      ),
+    );
+  }
+}
+
 /// Big yellow-tinted action button
 class PrimaryButton extends StatelessWidget {
   final String text;
@@ -115,33 +159,26 @@ class PrimaryButton extends StatelessWidget {
           ],
         ),
         child: Center(
-          child: loading
-              ? const SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Colors.white,
-                  ),
-                )
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      text,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        fontFamily: 'Poppins',
-                      ),
-                    ),
-                    if (icon != null) ...[
-                      const SizedBox(width: 8),
-                      Icon(icon, color: Colors.white, size: 20),
-                    ],
-                  ],
+          // No in-button spinner: the screen's shared LoadingOverlay is the
+          // single loader. [loading] still disables the tap above.
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                text,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: 'Poppins',
                 ),
+              ),
+              if (icon != null) ...[
+                const SizedBox(width: 8),
+                Icon(icon, color: Colors.white, size: 20),
+              ],
+            ],
+          ),
         ),
       ),
     );

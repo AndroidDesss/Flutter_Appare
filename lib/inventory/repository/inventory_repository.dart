@@ -13,7 +13,7 @@ class InventoryRepository {
       "${ApiList.rooms}$userId&keyword=$categories",
       fromJson: (json) => RoomEntity.fromJson(json),
     );
-    return response.data;
+    return response.successData;
   }
 
   Future<bool> addRoom(String userId, String name, String categories) async {
@@ -28,17 +28,17 @@ class InventoryRepository {
   Future<List<RoomEntity>> getAvailableRooms(
       String userId, String categories) async {
     final response = await _genericRepository.getData(
-      "${ApiList.getRooms}&keyword=$categories&user_id=$userId",
+      "${ApiList.getRooms}?keyword=$categories&user_id=$userId",
       fromJson: (json) => RoomEntity.fromJson(json),
     );
-    return response.data;
+    return response.successData;
   }
 
   Future<bool> updateRoomChoices(
       String userId, String categories, List<String> names) async {
     final arr = names.join(",");
     final url =
-        "${ApiList.updateRooms}&user_id=$userId&keyword=$categories&room_name=$arr";
+        "${ApiList.updateRooms}?user_id=$userId&keyword=$categories&room_name=$arr";
     final response = await _genericRepository.postForm(
       url,
       {},
@@ -48,12 +48,13 @@ class InventoryRepository {
   }
 
   // ----- BOXES -----
-  Future<List<BoxEntity>> getBoxes(String roomId) async {
+  Future<List<BoxEntity>> getBoxes(
+      String roomId, String userId, String categories) async {
     final response = await _genericRepository.getData(
-      "${ApiList.boxes}$roomId",
+      "${ApiList.boxes}$roomId&user_id=$userId&keyword=$categories",
       fromJson: (json) => BoxEntity.fromJson(json),
     );
-    return response.data;
+    return response.successData;
   }
 
   Future<bool> addBox(
@@ -72,12 +73,13 @@ class InventoryRepository {
   }
 
   // ----- ITEMS -----
-  Future<List<ItemEntity>> getItems(String boxId) async {
+  Future<List<ItemEntity>> getItems(
+      String boxId, String userId, String categories) async {
     final response = await _genericRepository.getData(
-      "${ApiList.items}$boxId",
+      "${ApiList.items}$boxId&user_id=$userId&keyword=$categories",
       fromJson: (json) => ItemEntity.fromJson(json),
     );
-    return response.data;
+    return response.successData;
   }
 
   Future<Map<String, dynamic>?> addItem(
@@ -121,13 +123,15 @@ class InventoryRepository {
     return response.firstOrNull != null;
   }
 
+  /// DELETE /api/deleteitem (form-data: user_id, item_id)
   Future<bool> deleteItem(String userId, String itemId) async {
-    final response = await _genericRepository.postForm(
+    final response = await _genericRepository.postMultipart(
       ApiList.deleteItem,
       {'user_id': userId, 'item_id': itemId},
+      method: 'DELETE',
       fromJson: GenericRepository.asMap,
     );
-    return response.firstOrNull != null;
+    return response.isSuccess;
   }
 
   Future<bool> quickAdd(
@@ -143,24 +147,25 @@ class InventoryRepository {
   }
 
   // ----- DRESS DETAIL -----
-  Future<Map<String, dynamic>?> viewDressItem(
-      String itemId, String userId) async {
-    final response = await _genericRepository.postForm(
-      ApiList.detailDress,
-      {'item_id': itemId, 'user_id': userId},
+  /// GET /api/detail_dress?item_id=...
+  Future<Map<String, dynamic>?> viewDressItem(String itemId) async {
+    final response = await _genericRepository.getData(
+      "${ApiList.detailDress}?item_id=$itemId",
       fromJson: GenericRepository.asMap,
     );
-    return response.firstOrNull;
+    return response.isSuccess ? response.firstOrNull : null;
   }
 
+  /// PUT /api/update_dress (form-data)
   Future<bool> updateDressItem(
       Map<String, String> fields, File? imageFile) async {
     final response = await _genericRepository.postMultipart(
       ApiList.updateDress,
       fields,
       imageFile: imageFile,
+      method: 'PUT',
       fromJson: GenericRepository.asMap,
     );
-    return response.firstOrNull != null;
+    return response.isSuccess;
   }
 }

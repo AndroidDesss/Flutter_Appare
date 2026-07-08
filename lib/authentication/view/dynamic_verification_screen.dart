@@ -43,6 +43,18 @@ class _VerificationScreenState extends State<DynamicVerificationScreen> {
     }
   }
 
+  Future<void> _handleResend() async {
+    final ok = await context
+        .read<AuthViewModel>()
+        .resendOtp(isSignup: widget.source == 'signup');
+    if (!mounted) return;
+    showToast(
+      context,
+      ok ? 'OTP resent successfully' : 'Could not resend OTP. Please try again.',
+      type: ok ? ToastificationType.success : ToastificationType.error,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthViewModel>();
@@ -83,7 +95,7 @@ class _VerificationScreenState extends State<DynamicVerificationScreen> {
             const Text("Didn't get the code? ",
                 style: TextStyle(color: Colors.white70)),
             GestureDetector(
-              onTap: () => showToast(context, 'OTP resent'),
+              onTap: _handleResend,
               child: const Text('Resend',
                   style: TextStyle(
                       color: Colors.white,

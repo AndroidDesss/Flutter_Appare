@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
+import 'package:intl/intl.dart';
 import 'package:appare/common_files/colors/app_colors.dart';
 import 'package:appare/inventory/view_model/inventory_view_model.dart';
 import 'package:appare/common_files/utilities/image_picker_util.dart';
@@ -49,6 +50,26 @@ class _ItemDetailDressScreenState extends State<DynamicItemDetailDressScreen> {
     if (mounted) setState(() => _loading = false);
   }
 
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: now,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(now.year + 20),
+      builder: (context, child) => Theme(
+        data: Theme.of(context).copyWith(
+          colorScheme: const ColorScheme.dark(
+              primary: AppColors.goldish, surface: AppColors.newBlue),
+        ),
+        child: child!,
+      ),
+    );
+    if (picked != null) {
+      setState(() => _date.text = DateFormat('MM/dd/yyyy').format(picked));
+    }
+  }
+
   Future<void> _pickImage() async {
     final f = await ImagePickerUtil.pickImage(context);
     if (f != null) setState(() => _newImage = f);
@@ -78,6 +99,25 @@ class _ItemDetailDressScreenState extends State<DynamicItemDetailDressScreen> {
   }
 
   Future<void> _delete() async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        backgroundColor: AppColors.newBlue,
+        title: const Text('Delete Dress', style: TextStyle(color: Colors.white)),
+        content: const Text('Are you sure?',
+            style: TextStyle(color: Colors.white70)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('No', style: TextStyle(color: Colors.white54))),
+          TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Yes',
+                  style: TextStyle(color: AppColors.goldish))),
+        ],
+      ),
+    );
+    if (confirm != true) return;
     final ok = await context.read<InventoryViewModel>().deleteItem();
     if (!mounted) return;
     showToast(context, ok ? 'Deleted' : 'Failed',
@@ -133,7 +173,8 @@ class _ItemDetailDressScreenState extends State<DynamicItemDetailDressScreen> {
                       keyboard: TextInputType.number),
                   _field('Price', _price, Icons.attach_money,
                       keyboard: TextInputType.number),
-                  _field('Date', _date, Icons.date_range),
+                  _field('Date', _date, Icons.date_range,
+                      onTap: _editing ? _pickDate : null, readOnly: true),
                   _field('Color', _color, Icons.color_lens_outlined),
                   _field('Description', _description, Icons.description_outlined,
                       maxLines: 3),
@@ -151,7 +192,10 @@ class _ItemDetailDressScreenState extends State<DynamicItemDetailDressScreen> {
   }
 
   Widget _field(String hint, TextEditingController ctrl, IconData icon,
-      {TextInputType keyboard = TextInputType.text, int maxLines = 1}) {
+      {TextInputType keyboard = TextInputType.text,
+      int maxLines = 1,
+      VoidCallback? onTap,
+      bool readOnly = false}) {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 6),
       decoration: BoxDecoration(
@@ -162,6 +206,8 @@ class _ItemDetailDressScreenState extends State<DynamicItemDetailDressScreen> {
       child: TextField(
         controller: ctrl,
         enabled: _editing,
+        readOnly: readOnly,
+        onTap: onTap,
         keyboardType: keyboard,
         maxLines: maxLines,
         style: const TextStyle(color: Colors.white),

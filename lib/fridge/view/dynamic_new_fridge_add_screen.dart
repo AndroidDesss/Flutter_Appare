@@ -36,7 +36,7 @@ class _NewFridgeAddScreenState extends State<DynamicNewFridgeAddScreen> {
       lastDate: now,
     );
     if (picked != null) {
-      _purchaseDate.text = DateFormat('MM/dd/yy').format(picked);
+      _purchaseDate.text = DateFormat('MM/dd/yyyy').format(picked);
     }
   }
 
@@ -49,7 +49,7 @@ class _NewFridgeAddScreenState extends State<DynamicNewFridgeAddScreen> {
       lastDate: DateTime(DateTime.now().year + 20),
     );
     if (picked != null) {
-      _expireDate.text = DateFormat('MM/dd/yy').format(picked);
+      _expireDate.text = DateFormat('MM/dd/yyyy').format(picked);
     }
   }
 

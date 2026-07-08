@@ -27,6 +27,7 @@ class GenericRepository {
     Map<String, String> fields, {
     File? imageFile,
     String imageFieldName = 'image',
+    String method = 'POST',
     required T Function(Map<String, dynamic>) fromJson,
   }) async {
     final response = await _apiService.postMultipart(
@@ -34,6 +35,7 @@ class GenericRepository {
       fields,
       imageFile: imageFile,
       imageFieldName: imageFieldName,
+      method: method,
     );
     return CommonApiResponse.fromJson(response, fromJson);
   }

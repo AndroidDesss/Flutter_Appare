@@ -41,7 +41,7 @@ class _AddItemScreenState extends State<DynamicAddItemScreen> {
       ),
     );
     if (picked != null) {
-      _date.text = DateFormat('MM/dd/yy').format(picked);
+      _date.text = DateFormat('MM/dd/yyyy').format(picked);
     }
   }
 

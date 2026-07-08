@@ -34,7 +34,7 @@ class _QuickAddScreenState extends State<DynamicQuickAddScreen> {
       firstDate: DateTime(2000),
       lastDate: DateTime(now.year + 20),
     );
-    if (picked != null) _date.text = DateFormat('MM/dd/yy').format(picked);
+    if (picked != null) _date.text = DateFormat('MM/dd/yyyy').format(picked);
   }
 
   Future<void> _pickImage() async {

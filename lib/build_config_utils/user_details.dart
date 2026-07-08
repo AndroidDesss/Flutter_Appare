@@ -13,6 +13,9 @@ class UserDetails {
   static String roomId = "";
   static String categories = "";
   static String userPhoneNumber = "";
+  static String region = "91";
+  // OTP returned by /api/otp, used for the local pre-check before verify.
+  static String otp = "";
   static String fridgeId = "";
   // Help value
   static String value = "0";

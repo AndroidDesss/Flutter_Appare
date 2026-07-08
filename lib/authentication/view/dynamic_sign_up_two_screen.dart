@@ -28,13 +28,18 @@ class _Signup2ScreenState extends State<DynamicSignUpTwoScreen> {
           type: ToastificationType.error);
       return;
     }
-    await context.read<AuthViewModel>().signup2(
+    final ok = await context.read<AuthViewModel>().signup2(
           houseName: _houseCtrl.text.trim(),
           address: _addressCtrl.text.trim(),
           city: _cityCtrl.text.trim(),
           state: _stateCtrl.text.trim(),
         );
     if (!mounted) return;
+    if (!ok) {
+      showToast(context, 'Could not save details. Please try again.',
+          type: ToastificationType.error);
+      return;
+    }
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (_) => const DynamicMainScreen()),

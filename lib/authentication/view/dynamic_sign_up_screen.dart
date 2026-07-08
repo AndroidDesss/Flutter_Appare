@@ -18,6 +18,7 @@ class _SignupScreenState extends State<DynamicSignUpScreen> {
   final _phoneCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
   final _confirmCtrl = TextEditingController();
+  String _regionCode = '91';
 
   Future<void> _handleSignup() async {
     final username = _usernameCtrl.text.trim();
@@ -56,6 +57,16 @@ class _SignupScreenState extends State<DynamicSignUpScreen> {
       showToast(context, message, type: ToastificationType.warning);
       return;
     }
+
+    // Account created -> send the OTP (open_otp) before verification.
+    final otpOk = await auth.sendOtp(phone, _regionCode, isSignup: true);
+    if (!mounted) return;
+    if (!otpOk) {
+      showToast(context, 'Could not send OTP. Please try again.',
+          type: ToastificationType.error);
+      return;
+    }
+
     showToast(context, 'OTP sent successfully',
         type: ToastificationType.success);
     Navigator.pushReplacement(
@@ -87,11 +98,21 @@ class _SignupScreenState extends State<DynamicSignUpScreen> {
             controller: _usernameCtrl,
             hint: 'User Name',
             icon: Icons.person_outline),
-        AppTextField(
-            controller: _phoneCtrl,
-            hint: 'Phone Number',
-            icon: Icons.phone_outlined,
-            inputType: TextInputType.phone),
+        Row(
+          children: [
+            RegionDropdown(
+                value: _regionCode,
+                onChanged: (v) => setState(() => _regionCode = v)),
+            const SizedBox(width: 10),
+            Expanded(
+              child: AppTextField(
+                  controller: _phoneCtrl,
+                  hint: 'Phone Number',
+                  icon: Icons.phone_outlined,
+                  inputType: TextInputType.phone),
+            ),
+          ],
+        ),
         AppTextField(
             controller: _passwordCtrl,
             hint: 'Password',

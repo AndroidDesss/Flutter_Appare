@@ -14,6 +14,13 @@ class CommonApiResponse<T> {
   bool get isEmpty => data.isEmpty;
   bool get isNotEmpty => data.isNotEmpty;
 
+  /// Whether the backend envelope reported success (code == 1).
+  bool get isSuccess => raw['code'] == 1;
+
+  /// Parsed items on success; an empty list on an error envelope, so error
+  /// rows such as `{errmsg: ...}` are never surfaced as real entities.
+  List<T> get successData => isSuccess ? data : <T>[];
+
   factory CommonApiResponse.fromJson(
     Map<String, dynamic> json,
     T Function(Map<String, dynamic>) fromJson,

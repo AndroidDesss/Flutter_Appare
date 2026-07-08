@@ -18,14 +18,16 @@ class ProfileViewModel extends GenericViewModel {
     required String username,
     required String address,
     required String email,
+    required String country,
     File? imageFile,
   }) {
     return _repo.updateProfile(
       {
-        'username': username,
-        'address': address,
-        'email_id': email,
         'user_id': UserDetails.userId,
+        'username': username,
+        'email_id': email,
+        'address': address,
+        'country': country,
       },
       imageFile,
     );

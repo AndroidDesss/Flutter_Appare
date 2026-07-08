@@ -45,6 +45,7 @@ class _BoxDetailScreenState extends State<DynamicBoxDetailScreen> {
                 color: AppColors.goldish, fontWeight: FontWeight.w600)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Add $_label Here!',
                 style: const TextStyle(color: Colors.white70)),

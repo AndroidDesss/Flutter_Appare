@@ -1,7 +1,7 @@
 /// API endpoints - mirrors ApiList.java from Android app
 class ApiList {
   static const String base =
-      "https://smartinventory.desss-portfolio.com/smart_inventory_api.php?action=";
+      "http://zmartinventorynextjs.desss-portfolio.com/api/";
 
   // Auth
   static const String signup = "${base}signup";
@@ -9,24 +9,25 @@ class ApiList {
   static const String verification = "${base}verify";
   static const String changePassword = "${base}changepwd";
   static const String signup2 = "${base}signuptwo";
-  static const String forgetPassword = "${base}forgot_signup&phone_number=";
+  static const String otp = "${base}otp";
+  static const String openOtp = "${base}open_otp";
 
   // Rooms
   static const String addRoom = "${base}addroom";
-  static const String rooms = "${base}getdataroom&user_id=";
+  static const String rooms = "${base}getdataroom?user_id=";
   static const String getRooms = "${base}getrooms";
   static const String updateRooms = "${base}addrooms";
 
   // Boxes
   static const String addBox = "${base}addbox";
-  static const String boxes = "${base}getdatabox&room_id=";
+  static const String boxes = "${base}getdatabox?room_id=";
 
   // General Items
   static const String addItem = "${base}additem";
   static const String updateItem = "${base}updateitem";
-  static const String items = "${base}getdataitem&box_id=";
+  static const String items = "${base}getdataitem?box_id=";
   static const String deleteItem = "${base}deleteitem";
-  static const String viewItem = "${base}detailitem&item_id=";
+  static const String viewItem = "${base}detailitem?item_id=";
   static const String quikAdd = "${base}quickadd";
   static const String quikAddDress = "${base}quickadd_dress";
 
@@ -43,9 +44,9 @@ class ApiList {
   static const String addFridgeItem = "${base}fridge_additem";
 
   // Fridge (new)
-  static const String newFridgeRoom = "${base}check_is_rooms&user_id=";
-  static const String newFridgeItem = "${base}room_item_list&user_id=";
-  static const String newFridgeExpiryItem = "${base}overall_item_list&user_id=";
+  static const String newFridgeRoom = "${base}check_is_rooms?user_id=";
+  static const String newFridgeItem = "${base}room_item_list?user_id=";
+  static const String newFridgeExpiryItem = "${base}overall_item_list?user_id=";
   static const String newFridgeAddItem = "${base}custom_fridgee_insert";
   static const String newFridgeUpdateItem = "${base}test_custom_fridgee_update";
   static const String newFridgeDetailItem = "${base}fridge_detail";

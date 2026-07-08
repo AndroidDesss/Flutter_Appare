@@ -15,14 +15,18 @@ class ProfileRepository {
     return response.firstOrNull;
   }
 
+  /// PUT /api/updateprofile
+  /// (form-data: user_id, username, email_id, address, country, profile[file]).
   Future<bool> updateProfile(
       Map<String, String> fields, File? imageFile) async {
     final response = await _genericRepository.postMultipart(
       ApiList.profile,
       fields,
       imageFile: imageFile,
+      imageFieldName: 'profile',
+      method: 'PUT',
       fromJson: GenericRepository.asMap,
     );
-    return response.firstOrNull != null || response.raw['status'] == 'success';
+    return response.raw['code'] == 1;
   }
 }

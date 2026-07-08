@@ -25,7 +25,7 @@ class CatalogRepository {
       ApiList.helpList,
       fromJson: (json) => HelpEntity.fromJson(json),
     );
-    return response.data;
+    return response.successData;
   }
 
   Future<void> contactUs(String userId, String message) async {
@@ -43,6 +43,6 @@ class CatalogRepository {
       {'user_id': userId, 'item_name': query, 'keyword': keyword},
       fromJson: (json) => SearchEntity.fromJson(json),
     );
-    return response.data;
+    return response.successData;
   }
 }

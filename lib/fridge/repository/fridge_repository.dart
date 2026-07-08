@@ -12,7 +12,7 @@ class FridgeRepository {
       "${ApiList.newFridgeRoom}$userId",
       fromJson: (json) => FridgeRoomEntity.fromJson(json),
     );
-    return response.data;
+    return response.successData;
   }
 
   Future<List<FridgeItemEntity>> getItems(String userId, String roomId) async {
@@ -20,7 +20,7 @@ class FridgeRepository {
       "${ApiList.newFridgeItem}$userId&room_id=$roomId",
       fromJson: (json) => FridgeItemEntity.fromJson(json),
     );
-    return response.data;
+    return response.successData;
   }
 
   Future<List<FridgeItemEntity>> getExpiryItems(String userId) async {
@@ -28,7 +28,7 @@ class FridgeRepository {
       "${ApiList.newFridgeExpiryItem}$userId",
       fromJson: (json) => FridgeItemEntity.fromJson(json),
     );
-    return response.data;
+    return response.successData;
   }
 
   Future<bool> addItem(Map<String, String> fields, File imageFile) async {

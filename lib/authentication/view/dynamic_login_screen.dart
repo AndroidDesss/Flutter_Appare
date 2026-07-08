@@ -77,7 +77,8 @@ class _LoginScreenState extends State<DynamicLoginScreen> {
     final message = resp['status'] ?? '';
 
     if (message == 'error' || auth.error.isNotEmpty) {
-      showToast(context, 'Please Check your credentials or Register',
+      showToast(
+          context, auth.error.isNotEmpty ? auth.error : 'Invalid credentials',
           type: ToastificationType.error);
       return;
     }

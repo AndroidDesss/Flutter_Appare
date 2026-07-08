@@ -24,6 +24,7 @@ class _ProfileScreenState extends State<DynamicProfileScreen> {
   final _email = TextEditingController();
   final _address = TextEditingController();
   final _phone = TextEditingController();
+  final _country = TextEditingController();
   String _profilePic = '';
   File? _newProfile;
   bool _loading = true;
@@ -39,12 +40,14 @@ class _ProfileScreenState extends State<DynamicProfileScreen> {
     final data = await context.read<ProfileViewModel>().viewProfile();
     if (data != null) {
       _username.text =
-          (data['username'] ?? UserDetails.username).toString();
-      _email.text = (data['email_id'] ?? UserDetails.mailId).toString();
+          (data['signup_user_username'] ?? UserDetails.username).toString();
+      _email.text =
+          (data['signup_user_email_id'] ?? UserDetails.mailId).toString();
       _address.text = (data['address'] ?? '').toString();
       _phone.text = (data['phone_number'] ?? '').toString();
+      _country.text = (data['country'] ?? '').toString();
       _profilePic =
-          (data['profile_pic'] ?? UserDetails.userProfilePic).toString();
+          (data['profile_picture'] ?? UserDetails.userProfilePic).toString();
     } else {
       _username.text = UserDetails.username;
       _email.text = UserDetails.mailId;
@@ -65,6 +68,7 @@ class _ProfileScreenState extends State<DynamicProfileScreen> {
       username: _username.text.trim(),
       address: _address.text.trim(),
       email: _email.text.trim(),
+      country: _country.text.trim(),
       imageFile: _newProfile,
     );
     setState(() {
@@ -75,8 +79,7 @@ class _ProfileScreenState extends State<DynamicProfileScreen> {
     if (ok) {
       UserDetails.username = _username.text.trim();
       UserDetails.mailId = _email.text.trim();
-      showToast(context, 'Profile updated',
-          type: ToastificationType.success);
+      showToast(context, 'Profile updated', type: ToastificationType.success);
     } else {
       showToast(context, 'Update failed', type: ToastificationType.error);
     }
@@ -97,8 +100,8 @@ class _ProfileScreenState extends State<DynamicProfileScreen> {
       context: context,
       builder: (_) => AlertDialog(
         backgroundColor: AppColors.newBlue,
-        title: const Text('Delete Account',
-            style: TextStyle(color: Colors.white)),
+        title:
+            const Text('Delete Account', style: TextStyle(color: Colors.white)),
         content: const Text(
             'This will permanently delete your account and all data. Continue?',
             style: TextStyle(color: Colors.white70)),
@@ -178,20 +181,23 @@ class _ProfileScreenState extends State<DynamicProfileScreen> {
                   _field('Phone', _phone, Icons.phone_outlined),
                   _field('Address', _address, Icons.location_on_outlined,
                       maxLines: 2),
+                  _field('Country', _country, Icons.public_outlined),
                   const SizedBox(height: 20),
                   if (_editing)
                     PrimaryButton(
                         text: 'SAVE', icon: Icons.check, onTap: _save),
                   const SizedBox(height: 10),
-                  _actionTile(Icons.lock_reset, 'Change Password',
+                  _actionTile(
+                      Icons.lock_reset,
+                      'Change Password',
                       () => Navigator.push(
                           context,
                           MaterialPageRoute(
                               builder: (_) =>
                                   const DynamicChangePasswordScreen()))),
                   _actionTile(Icons.logout, 'Logout', _logout),
-                  _actionTile(Icons.delete_outline, 'Delete Account',
-                      _deleteAccount,
+                  _actionTile(
+                      Icons.delete_outline, 'Delete Account', _deleteAccount,
                       color: Colors.redAccent),
                 ],
               ),
