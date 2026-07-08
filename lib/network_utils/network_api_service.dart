@@ -116,7 +116,6 @@ class NetworkApiService {
 
   void _logResponse(String url, int statusCode, String body) {
     log('\n$_top\n'
-        '║ RESPONSE : $url\n'
         '║ STATUS   : $statusCode\n'
         '║ BODY     : $body\n'
         '$_bottom');

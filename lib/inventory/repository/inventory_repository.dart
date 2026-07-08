@@ -112,15 +112,17 @@ class InventoryRepository {
     return response.firstOrNull;
   }
 
+  /// PUT /api/updateitem (form-data)
   Future<bool> updateItem(
       Map<String, String> fields, File? imageFile) async {
     final response = await _genericRepository.postMultipart(
       ApiList.updateItem,
       fields,
       imageFile: imageFile,
+      method: 'PUT',
       fromJson: GenericRepository.asMap,
     );
-    return response.firstOrNull != null;
+    return response.isSuccess;
   }
 
   /// DELETE /api/deleteitem (form-data: user_id, item_id)

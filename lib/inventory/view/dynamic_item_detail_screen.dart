@@ -36,14 +36,15 @@ class _ItemDetailScreenState extends State<DynamicItemDetailScreen> {
   }
 
   Future<void> _load() async {
-    final data = await context.read<InventoryViewModel>().viewItem(widget.itemId);
+    final data =
+        await context.read<InventoryViewModel>().viewItem(widget.itemId);
     if (data != null) {
       _name.text = (data['item_name'] ?? '').toString();
-      _date.text = (data['date'] ?? '').toString();
+      _date.text = (data['manufacture_date'] ?? '').toString();
       _description.text = (data['item_description'] ?? '').toString();
       _tag.text = (data['tag'] ?? '').toString();
       _count.text = (data['item_count'] ?? '').toString();
-      _price.text = (data['item_price'] ?? '').toString();
+      _price.text = (data['price'] ?? '').toString();
       _imageUrl = (data['item_image'] ?? data['image'] ?? '').toString();
     }
     if (mounted) setState(() => _loading = false);
@@ -133,7 +134,8 @@ class _ItemDetailScreenState extends State<DynamicItemDetailScreen> {
           IconButton(
               icon: Icon(_editing ? Icons.check : Icons.edit,
                   color: Colors.white),
-              onPressed: _editing ? _update : () => setState(() => _editing = true)),
+              onPressed:
+                  _editing ? _update : () => setState(() => _editing = true)),
           IconButton(
             icon: const Icon(Icons.delete_outline, color: Colors.white),
             onPressed: _delete,
@@ -160,7 +162,8 @@ class _ItemDetailScreenState extends State<DynamicItemDetailScreen> {
                       child: ClipOval(
                         child: _newImage != null
                             ? Image.file(_newImage!, fit: BoxFit.cover)
-                            : (_imageUrl.isNotEmpty && _imageUrl.startsWith('http'))
+                            : (_imageUrl.isNotEmpty &&
+                                    _imageUrl.startsWith('http'))
                                 ? CachedNetworkImage(
                                     imageUrl: _imageUrl, fit: BoxFit.cover)
                                 : Image.asset('assets/images/noimage.webp'),
@@ -176,11 +179,13 @@ class _ItemDetailScreenState extends State<DynamicItemDetailScreen> {
                   _field('Date', _date, Icons.date_range,
                       onTap: _editing ? _pickDate : null, readOnly: true),
                   _field('Tag', _tag, Icons.local_offer_outlined),
-                  _field('Description', _description, Icons.description_outlined,
+                  _field(
+                      'Description', _description, Icons.description_outlined,
                       maxLines: 3),
                   if (_editing) ...[
                     const SizedBox(height: 20),
-                    PrimaryButton(text: 'UPDATE', icon: Icons.check, onTap: _update),
+                    PrimaryButton(
+                        text: 'UPDATE', icon: Icons.check, onTap: _update),
                   ],
                 ],
               ),

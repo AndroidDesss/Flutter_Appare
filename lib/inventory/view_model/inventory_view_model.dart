@@ -30,8 +30,8 @@ class InventoryViewModel extends GenericViewModel {
   }
 
   Future<bool> addRoom(String name) async {
-    final ok = await _repo.addRoom(
-        UserDetails.userId, name, UserDetails.categories);
+    final ok =
+        await _repo.addRoom(UserDetails.userId, name, UserDetails.categories);
     if (ok) {
       await loadRooms();
       return true;
@@ -75,8 +75,8 @@ class InventoryViewModel extends GenericViewModel {
   Future<void> loadItems(String boxId) async {
     _items = [];
     setLoading(true);
-    _items = await _repo.getItems(
-        boxId, UserDetails.userId, UserDetails.categories);
+    _items =
+        await _repo.getItems(boxId, UserDetails.userId, UserDetails.categories);
     setLoading(false);
   }
 
@@ -121,7 +121,7 @@ class InventoryViewModel extends GenericViewModel {
     return _repo.addDressItem(
       {
         'item_name': name,
-        'date': date,
+        'purchase_date': date,
         'item_description': description,
         'color': color,
         'item_count': count,
