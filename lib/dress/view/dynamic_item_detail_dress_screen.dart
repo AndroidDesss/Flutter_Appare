@@ -19,11 +19,13 @@ class DynamicItemDetailDressScreen extends StatefulWidget {
 
 class _ItemDetailDressScreenState extends State<DynamicItemDetailDressScreen> {
   final _name = TextEditingController();
+  final _color = TextEditingController();
+  final _price = TextEditingController();
+  final _shop = TextEditingController();
+  final _count = TextEditingController();
   final _date = TextEditingController();
   final _description = TextEditingController();
-  final _color = TextEditingController();
-  final _count = TextEditingController();
-  final _price = TextEditingController();
+  final _tag = TextEditingController();
   String _imageUrl = "";
   File? _newImage;
   bool _loading = true;
@@ -40,11 +42,13 @@ class _ItemDetailDressScreenState extends State<DynamicItemDetailDressScreen> {
         await context.read<InventoryViewModel>().viewDressItem(widget.itemId);
     if (data != null) {
       _name.text = (data['item_name'] ?? '').toString();
-      _date.text = (data['date'] ?? '').toString();
-      _description.text = (data['item_description'] ?? '').toString();
       _color.text = (data['color'] ?? '').toString();
+      _price.text = (data['price'] ?? data['item_price'] ?? '').toString();
+      _shop.text = (data['shop'] ?? '').toString();
       _count.text = (data['item_count'] ?? '').toString();
-      _price.text = (data['item_price'] ?? '').toString();
+      _date.text = (data['purchase_date'] ?? data['date'] ?? '').toString();
+      _description.text = (data['item_description'] ?? '').toString();
+      _tag.text = (data['tag'] ?? '').toString();
       _imageUrl = (data['item_image'] ?? data['image'] ?? '').toString();
     }
     if (mounted) setState(() => _loading = false);
@@ -81,11 +85,13 @@ class _ItemDetailDressScreenState extends State<DynamicItemDetailDressScreen> {
     final ok = await inventoryVm.updateDressItem(
       itemId: widget.itemId,
       name: _name.text.trim(),
+      color: _color.text.trim(),
+      price: _price.text.trim(),
+      shop: _shop.text.trim(),
+      count: _count.text.trim(),
       date: _date.text.trim(),
       description: _description.text.trim(),
-      color: _color.text.trim(),
-      count: _count.text.trim(),
-      price: _price.text.trim(),
+      tag: _tag.text.trim(),
       imageFile: _newImage,
     );
     setState(() {
@@ -169,15 +175,17 @@ class _ItemDetailDressScreenState extends State<DynamicItemDetailDressScreen> {
                   ),
                   const SizedBox(height: 20),
                   _field('Dress Name', _name, Icons.checkroom_outlined),
-                  _field('Count', _count, Icons.numbers,
-                      keyboard: TextInputType.number),
+                  _field('Color', _color, Icons.color_lens_outlined),
                   _field('Price', _price, Icons.attach_money,
+                      keyboard: TextInputType.number),
+                  _field('Shop', _shop, Icons.store_outlined),
+                  _field('Count', _count, Icons.numbers,
                       keyboard: TextInputType.number),
                   _field('Date', _date, Icons.date_range,
                       onTap: _editing ? _pickDate : null, readOnly: true),
-                  _field('Color', _color, Icons.color_lens_outlined),
                   _field('Description', _description, Icons.description_outlined,
                       maxLines: 3),
+                  _field('Tag', _tag, Icons.local_offer_outlined),
                   if (_editing) ...[
                     const SizedBox(height: 20),
                     PrimaryButton(text: 'UPDATE', icon: Icons.check, onTap: _update),

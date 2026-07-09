@@ -85,11 +85,10 @@ class _WholeSearchFragmentState extends State<DynamicWholeSearchScreen> {
                       backgroundColor: Colors.white.withOpacity(0.15),
                       selectedColor: Colors.transparent,
                       side: BorderSide(
-                          color: selected
-                              ? Colors.transparent
-                              : Colors.white24),
+                          color:
+                              selected ? Colors.transparent : Colors.white24),
                       labelStyle: TextStyle(
-                          color: selected ? Colors.white : Colors.white70,
+                          color: selected ? Colors.black : Colors.black,
                           fontWeight: FontWeight.w600),
                     ),
                   );

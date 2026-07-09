@@ -36,11 +36,12 @@ class CatalogRepository {
     );
   }
 
+  /// GET /api/mobsearch?user_id=...&item_name=...&keyword=...
   Future<List<SearchEntity>> search(
       String userId, String query, String keyword) async {
-    final response = await _genericRepository.postForm(
-      ApiList.wholeSearch,
-      {'user_id': userId, 'item_name': query, 'keyword': keyword},
+    final response = await _genericRepository.getData(
+      "${ApiList.wholeSearch}?user_id=$userId"
+      "&item_name=${Uri.encodeQueryComponent(query)}&keyword=$keyword",
       fromJson: (json) => SearchEntity.fromJson(json),
     );
     return response.successData;

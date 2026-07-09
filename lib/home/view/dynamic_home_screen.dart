@@ -6,8 +6,6 @@ import 'package:appare/build_config_utils/user_details.dart';
 import 'package:appare/inventory/entity/inventory_entity.dart';
 import 'package:appare/inventory/view_model/inventory_view_model.dart';
 import 'package:appare/common_files/widgets/common_widgets.dart';
-import 'package:appare/dress/view/dynamic_quick_add_dress_screen.dart';
-import 'package:appare/inventory/view/dynamic_quick_add_screen.dart';
 import 'package:appare/home/view/dynamic_box_detail_screen.dart';
 import 'package:appare/home/view/dynamic_room_choosing_screen.dart';
 

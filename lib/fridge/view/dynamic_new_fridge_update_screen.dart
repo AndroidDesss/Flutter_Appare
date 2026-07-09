@@ -16,7 +16,8 @@ class DynamicNewFridgeUpdateScreen extends StatefulWidget {
       {super.key, required this.roomId, required this.itemId});
 
   @override
-  State<DynamicNewFridgeUpdateScreen> createState() => _NewFridgeUpdateScreenState();
+  State<DynamicNewFridgeUpdateScreen> createState() =>
+      _NewFridgeUpdateScreenState();
 }
 
 class _NewFridgeUpdateScreenState extends State<DynamicNewFridgeUpdateScreen> {
@@ -39,13 +40,15 @@ class _NewFridgeUpdateScreenState extends State<DynamicNewFridgeUpdateScreen> {
   }
 
   Future<void> _load() async {
-    final data = await context.read<FridgeViewModel>().viewFridgeItem(widget.itemId);
+    final data =
+        await context.read<FridgeViewModel>().viewFridgeItem(widget.itemId);
     if (data != null) {
       _name.text = (data['item_name'] ?? '').toString();
       _shop.text = (data['shop'] ?? '').toString();
       _count.text = (data['item_count'] ?? '').toString();
-      _price.text = (data['item_price'] ?? '').toString();
-      _purchaseDate.text = (data['purchase_date'] ?? data['date'] ?? '').toString();
+      _price.text = (data['price'] ?? '').toString();
+      _purchaseDate.text =
+          (data['purchase_date'] ?? data['date'] ?? '').toString();
       _expireDate.text = (data['expire_date'] ?? '').toString();
       _description.text = (data['item_description'] ?? '').toString();
       _imageUrl = (data['item_image'] ?? data['image'] ?? '').toString();
@@ -61,7 +64,8 @@ class _NewFridgeUpdateScreenState extends State<DynamicNewFridgeUpdateScreen> {
       firstDate: DateTime(2000),
       lastDate: now,
     );
-    if (picked != null) _purchaseDate.text = DateFormat('MM/dd/yyyy').format(picked);
+    if (picked != null)
+      _purchaseDate.text = DateFormat('MM/dd/yyyy').format(picked);
   }
 
   Future<void> _pickExpireDate() async {
@@ -72,7 +76,8 @@ class _NewFridgeUpdateScreenState extends State<DynamicNewFridgeUpdateScreen> {
       firstDate: min,
       lastDate: DateTime(DateTime.now().year + 20),
     );
-    if (picked != null) _expireDate.text = DateFormat('MM/dd/yyyy').format(picked);
+    if (picked != null)
+      _expireDate.text = DateFormat('MM/dd/yyyy').format(picked);
   }
 
   Future<void> _pickImage() async {
@@ -124,7 +129,8 @@ class _NewFridgeUpdateScreenState extends State<DynamicNewFridgeUpdateScreen> {
       ),
     );
     if (confirm == true) {
-      final ok = await context.read<FridgeViewModel>().deleteFridgeItem(widget.itemId);
+      final ok =
+          await context.read<FridgeViewModel>().deleteFridgeItem(widget.itemId);
       if (!mounted) return;
       showToast(context, ok ? 'Deleted' : 'Failed',
           type: ok ? ToastificationType.success : ToastificationType.error);
@@ -140,8 +146,10 @@ class _NewFridgeUpdateScreenState extends State<DynamicNewFridgeUpdateScreen> {
         title: const Text('Fridge Item'),
         actions: [
           IconButton(
-              icon: Icon(_editing ? Icons.check : Icons.edit, color: Colors.white),
-              onPressed: _editing ? _update : () => setState(() => _editing = true)),
+              icon: Icon(_editing ? Icons.check : Icons.edit,
+                  color: Colors.white),
+              onPressed:
+                  _editing ? _update : () => setState(() => _editing = true)),
           IconButton(
               icon: const Icon(Icons.delete_outline, color: Colors.white),
               onPressed: _delete),
@@ -167,7 +175,8 @@ class _NewFridgeUpdateScreenState extends State<DynamicNewFridgeUpdateScreen> {
                       child: ClipOval(
                         child: _newImage != null
                             ? Image.file(_newImage!, fit: BoxFit.cover)
-                            : (_imageUrl.isNotEmpty && _imageUrl.startsWith('http'))
+                            : (_imageUrl.isNotEmpty &&
+                                    _imageUrl.startsWith('http'))
                                 ? CachedNetworkImage(
                                     imageUrl: _imageUrl, fit: BoxFit.cover)
                                 : Image.asset('assets/images/noimage.webp'),
@@ -184,12 +193,10 @@ class _NewFridgeUpdateScreenState extends State<DynamicNewFridgeUpdateScreen> {
                   _field('Purchase Date', _purchaseDate, Icons.date_range,
                       onTap: _editing ? _pickPurchaseDate : null,
                       readOnly: true),
-                  _field('Expiry Date', _expireDate,
-                      Icons.event_busy_outlined,
-                      onTap: _editing ? _pickExpireDate : null,
-                      readOnly: true),
-                  _field('Description', _description,
-                      Icons.description_outlined,
+                  _field('Expiry Date', _expireDate, Icons.event_busy_outlined,
+                      onTap: _editing ? _pickExpireDate : null, readOnly: true),
+                  _field(
+                      'Description', _description, Icons.description_outlined,
                       maxLines: 3),
                   if (_editing) ...[
                     const SizedBox(height: 20),

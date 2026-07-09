@@ -17,11 +17,13 @@ class DynamicAddItemDressScreen extends StatefulWidget {
 
 class _AddItemDressScreenState extends State<DynamicAddItemDressScreen> {
   final _name = TextEditingController();
+  final _color = TextEditingController();
+  final _price = TextEditingController();
+  final _shop = TextEditingController();
+  final _count = TextEditingController();
   final _date = TextEditingController();
   final _description = TextEditingController();
-  final _color = TextEditingController();
-  final _count = TextEditingController();
-  final _price = TextEditingController();
+  final _tag = TextEditingController();
   File? _image;
   bool _uploading = false;
 
@@ -56,11 +58,13 @@ class _AddItemDressScreenState extends State<DynamicAddItemDressScreen> {
     setState(() => _uploading = true);
     final ok = await context.read<InventoryViewModel>().addDressItem(
           name: _name.text.trim(),
+          color: _color.text.trim(),
+          price: _price.text.trim(),
+          shop: _shop.text.trim(),
+          count: _count.text.trim(),
           date: _date.text.trim(),
           description: _description.text.trim(),
-          color: _color.text.trim(),
-          count: _count.text.trim(),
-          price: _price.text.trim(),
+          tag: _tag.text.trim(),
           imageFile: _image!,
         );
     setState(() => _uploading = false);
@@ -111,19 +115,23 @@ class _AddItemDressScreenState extends State<DynamicAddItemDressScreen> {
                       hint: 'Dress Name',
                       icon: Icons.checkroom_outlined),
                   AppTextField(
-                      controller: _count,
-                      hint: 'Count',
-                      icon: Icons.numbers,
-                      inputType: TextInputType.number),
+                      controller: _color,
+                      hint: 'Color',
+                      icon: Icons.color_lens_outlined),
                   AppTextField(
                       controller: _price,
                       hint: 'Price',
                       icon: Icons.attach_money,
                       inputType: TextInputType.number),
                   AppTextField(
-                      controller: _color,
-                      hint: 'Color',
-                      icon: Icons.color_lens_outlined),
+                      controller: _shop,
+                      hint: 'Shop',
+                      icon: Icons.store_outlined),
+                  AppTextField(
+                      controller: _count,
+                      hint: 'Count',
+                      icon: Icons.numbers,
+                      inputType: TextInputType.number),
                   AppTextField(
                       controller: _date,
                       hint: 'Purchase Date',
@@ -135,6 +143,10 @@ class _AddItemDressScreenState extends State<DynamicAddItemDressScreen> {
                       hint: 'Description',
                       icon: Icons.description_outlined,
                       maxLines: 3),
+                  AppTextField(
+                      controller: _tag,
+                      hint: 'Tag',
+                      icon: Icons.local_offer_outlined),
                   const SizedBox(height: 20),
                   PrimaryButton(
                       text: 'UPLOAD',

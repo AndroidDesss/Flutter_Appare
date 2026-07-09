@@ -100,7 +100,7 @@ class FridgeViewModel extends GenericViewModel {
   }
 
   Future<Map<String, dynamic>?> viewFridgeItem(String itemId) {
-    return _repo.viewItem(itemId, UserDetails.userId);
+    return _repo.viewItem(itemId);
   }
 
   Future<bool> deleteFridgeItem(String itemId) {
